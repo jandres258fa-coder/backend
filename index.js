@@ -4,9 +4,8 @@ import express from "express";
 import http from "http";
 import { Server } from "socket.io";
 import cors from "cors";
-import pkg from "pg";
 import bcrypt from "bcrypt";
-const { Pool } = pkg;
+import pool from "./db.js";
 
 // ===============================
 // 🔧 CONFIGURACIÓN BASE
@@ -19,20 +18,8 @@ const io = new Server(server, {
     methods: ["GET", "POST"],
   },
 });
-
 app.use(cors());
 app.use(express.json());
-
-// ===============================
-// 🗃️ CONEXIÓN A POSTGRESQL
-// ===============================
-const pool = new Pool({
-  user: "postgres",
-  host: "localhost",
-  database: "postgres",
-  password: "12345678",
-  port: 5432,
-});
 
 // ===============================
 // 🎰 FRUTAS Y PESOS (probabilidades)
